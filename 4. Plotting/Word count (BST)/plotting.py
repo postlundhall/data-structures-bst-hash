@@ -1,4 +1,5 @@
-import matplotlib.pyplot as plt
+import os
+import sys
 
 
 def read_file(file_path):
@@ -6,30 +7,38 @@ def read_file(file_path):
         in the ext file. """
     with open(file_path, 'r', encoding='utf-8') as file:
         as_list = file.read()
-        as_list = as_list.replace("'", '')  # Remove quotaion marks
+        as_list = as_list.replace("'", '')  # Remove quotation marks
         as_list = as_list.replace(",", '')  # Remove commas
-        lst = as_list.split()  # Returning each row
-    return lst
+        word_lst = as_list.split()  # Returning each row
+    return word_lst
 
 
-def len_occurrences(lst):
-    """From a list of words (strings), get a new list of word lengths
-    represented as an integer, for each word in the word list."""
-    len_lst = []
-    for w in lst:
-        len_lst.append(len(w))
-    return len_lst
+def word_len_occurrences(word_lst):
+    """ From a list of words (strings), get a dictionary of key-value pairs.\n
+        Key = an integer representing word length of each word in the list.
+        Value = an integer representing the key's amount of occurrences in the list.
+        """
+    dic = {}  # Start empty dictionary
+    for word in word_lst:
+        key = len(word)
+        if key not in dic:  # First time the length appears
+            dic[key] = 1
+        else:
+            dic[key] += 1  # Add for each appearance
+    for key, count in dic.items():
+        return dic
 
 
-# Import words from external file, and append word lengths to a list.
-word_lst = read_file("words_eng_news.txt")
-word_len_lst = len_occurrences(word_lst)
-
-# Create a histogram based on the list of word lengths.
-plt.title('Number of words per word length')
-plt.xlabel('Word length')
-plt.ylabel('Word count')
-x_val = [word_len for word_len in word_len_lst]
-plt.hist(x_val, bins=7, edgecolor="black")
-plt.yscale("log")
-plt.show()
+def find_file_name(file_name):
+    """ Check if file_name is found in the current working directory.\
+        Otherwise terminate execution and return error message. """
+    entries = os.scandir(os.getcwd())
+    py_file_name = ""
+    for entry in entries:
+        if entry.is_file() is True and entry.name == file_name:
+            py_file_name = entry.name
+            return py_file_name
+    if py_file_name != file_name:
+        return sys.exit(f"Error: {file_name} not found in current \
+working directory {os.getcwd()}. Please update current \
+working directory to the directory where the files are placed.")
