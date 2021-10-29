@@ -48,21 +48,8 @@ class Node:
         """Convert a BST tree into a string containing all nodes of the tree
         sorted by key low-to-high.
         Each node is represented as a key-value pair: (key, value)"""
-#d = {'5': 227260, '2': 308057, '1': 57308, '3': 382827, '9': 80374, '11': 26364, '4': 337384} #, '8': 116972, '7': 165677, '6': 186535, '12': 13205, '10': 49755, '14': 2825, '13': 7337, '15': 868, '17': 169, '16': 347, '20': 34, '24': 7, '19': 40, '34': 1, '25': 7, '18': 81, '23': 17, '22': 26, '32': 2, '29': 4, '26': 2, '38': 1, '48': 1, '21': 18, '28': 4, '43': 15, '31': 2, '44': 1, '59': 2, '27': 2}
-#output: { (1,57308) (10,49755) (11,26364) (12,13205) (13,7337) (14,2825) (15,868) (16,347) (17,169) (19,40) (18,81) (2,308057) (20,34) (23,17) (22,26)
-    # Gör enklare? Gå till vänster
-        # Varför hamnar 11 på vänster sida av trädet?
-        # JAG ÄR KORKAD. 11 HAMNAR PÅ VÄNSTER FÖR ATT VÄRDET ÄR EN STRING, FÖLJER INTE NUMERISK ORDNING <_>
         node = self
-        #print(node, "NODE")
-
         if node.left is not None and node.right is not None:
-            #left_tree = Node.to_string(node.left)
-            #root = "(" + str(node.key) + "," + str(node.value) + ") "
-            #right_tree = Node.to_string(node.right)
-            #print(left_tree, "LEFT")
-            #print(root, "ROOT")
-            #print(right_tree, "RIGHT")
             return Node.to_string(node.left) + "(" + str(node.key) + "," + str(node.value) + ") " + Node.to_string(node.right)
         elif node.left is not None:
             return Node.to_string(node.left) + "(" + str(node.key) + "," + str(node.value) + ") "
@@ -70,17 +57,6 @@ class Node:
             return "(" + str(node.key) + "," + str(node.value) + ") " + Node.to_string(node.right)
         elif node.left is None:
             return "(" + str(node.key) + "," + str(node.value) + ") "
-        
-        # 
-
-
-#        elif node.left is None and node.right is not None:
-#            return "(" + node.key + "," + str(node.value) + ") " + Node.to_string(node.right)
-
-#        elif node.right is not None:
-#            return "(" + node.key + "," + str(node.value) + ") " + Node.to_string(node.right)
-
-
 
     def count(self):
         """Get the count of nodes in a BST tree."""
@@ -150,6 +126,7 @@ class Node:
 
         elif node.left is None:
             return [(node.key, node.value)]
+
 
 # The BstMap class is rather simple. It basically just takes care
 # of the case when the map is empty. All other cases are delegated

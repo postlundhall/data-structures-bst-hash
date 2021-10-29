@@ -1,6 +1,4 @@
 import matplotlib.pyplot as plt
-import os
-import BstMap as bst
 
 
 def read_file(file_path):
@@ -14,56 +12,24 @@ def read_file(file_path):
     return lst
 
 
-def word_len_occurrences(lst):
-    """ From a list of words (strings), get a dictionary of key-value pairs.\n
-        Key = an integer representing word length of each word in the list.
-        Value = an integer representing the key's amount of occurrences in the list.
-        """
-    dic = {}  # Start empty dictionary
-    for f in lst:
-        key = len(f)
-        if key not in dic:  # First time the length appears
-            dic[key] = 1
-        else:
-            dic[key] += 1  # Add for each appearance
-    for key, count in dic.items():
-        return dic
+def len_occurrences(lst):
+    """From a list of words (strings), get a new list of word lengths
+    represented as an integer, for each word in the word list."""
+    len_lst = []
+    for w in lst:
+        len_lst.append(len(w))
+    return len_lst
 
 
-path = "words_eng_news.txt"
+# Import words from external file, and append word lengths to a list.
+word_lst = read_file("words_eng_news.txt")
+word_len_lst = len_occurrences(word_lst)
 
-lst = read_file(path)
-length_count = word_len_occurrences(lst)
-keys_values = length_count.items()
-d = {int(key): int(value) for key, value in keys_values}
-print("TEST", d)
-
-
-map = bst.BstMap()
-for k, v in d.items():
-    map.put(k, v)
-print(map.to_string())
-print("Size:", map.size())
-
-print("\nGet(5):", map.get(5))
-print("Get(7):", map.get(7))
-print("Max depth:", map.max_depth())
-
-
-print("\nSize:", map.size())
-print("Max depth:", map.max_depth())
-print("To_string: ", map.to_string())
-
-lst = map.as_list()
-print("\nList size and element type:", len(lst), type(lst[0]))
-print("List content:", lst)
-
-plt.title('Number of words per length of word')
+# Create a histogram based on the list of word lengths.
+plt.title('Number of words per word length')
 plt.xlabel('Word length')
 plt.ylabel('Word count')
-x_pos = [i[0] for i in map.as_list()]
-y = [i[1] for i in map.as_list()]
-plt.bar(x_pos, y)
+x_val = [word_len for word_len in word_len_lst]
+plt.hist(x_val, bins=7, edgecolor="black")
 plt.yscale("log")
-#plt.text(x_pos, y, str(y))
 plt.show()
