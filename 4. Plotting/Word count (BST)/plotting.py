@@ -16,8 +16,8 @@ def read_file(file_path):
 def word_len_occurrences(word_lst):
     """ From a list of words (strings), get a dictionary of key-value pairs.\n
         Key = an integer representing word length of each word in the list.
-        Value = an integer representing the key's amount of occurrences in the list.
-        """
+        Value = an integer representing
+        the key's amount of occurrences in the list. """
     dic = {}  # Start empty dictionary
     for word in word_lst:
         key = len(word)
