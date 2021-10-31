@@ -50,11 +50,14 @@ class Node:
         Each node is represented as a key-value pair: (key, value)"""
         node = self
         if node.left is not None and node.right is not None:
-            return Node.to_string(node.left) + "(" + str(node.key) + "," + str(node.value) + ") " + Node.to_string(node.right)
+            return Node.to_string(node.left) + "(" + str(node.key) + "," +\
+             str(node.value) + ") " + Node.to_string(node.right)
         elif node.left is not None:
-            return Node.to_string(node.left) + "(" + str(node.key) + "," + str(node.value) + ") "
+            return Node.to_string(node.left) + "(" + str(node.key) + "," +\
+             str(node.value) + ") "
         elif node.left is None and node.right is not None:
-            return "(" + str(node.key) + "," + str(node.value) + ") " + Node.to_string(node.right)
+            return "(" + str(node.key) + "," + str(node.value) + ") " +\
+             Node.to_string(node.right)
         elif node.left is None:
             return "(" + str(node.key) + "," + str(node.value) + ") "
 
@@ -90,7 +93,7 @@ class Node:
             if node.right is None:
                 return None
             else:
-                return Node.get(node.right, key)     
+                return Node.get(node.right, key)
         return node.value
 
     def max_depth(self):
