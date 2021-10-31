@@ -104,7 +104,7 @@ class Node:
         else:
             l_depth = self.left.max_depth() if self.left else 0
             r_depth = self.right.max_depth() if self.right else 0
-            depth = max(l_depth, r_depth) + 1
+            depth = 1 + max(l_depth, r_depth)
         return depth
 
     # We do a left-to-right in-order traversal of the tree

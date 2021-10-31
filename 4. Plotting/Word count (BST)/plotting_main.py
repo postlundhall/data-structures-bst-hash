@@ -10,9 +10,7 @@ path = pl.find_file_name("words_eng_news.txt")
 lst = pl.read_file(path)
 
 # Build dictionary of key=word length, value=occurrence count
-length_count = pl.word_len_occurrences(lst)
-keys_values = length_count.items()
-d = {int(key): int(value) for key, value in keys_values}
+d = pl.word_len_occurrences(lst)
 
 # Create binary search tree map.
 map = bst.BstMap()
@@ -20,8 +18,8 @@ for k, v in d.items():
     map.put(k, v)
 
 # Define x value to word length, y value to word length count.
-x_pos = [i[0] for i in map.as_list()]
-y_val = [i[1] for i in map.as_list()]
+x_pos = [tup[0] for tup in map.as_list()]
+y_val = [tup[1] for tup in map.as_list()]
 
 # Plot filled line, normal view.
 plt.subplot(2, 1, 1)
