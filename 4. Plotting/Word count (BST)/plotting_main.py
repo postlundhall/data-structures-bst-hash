@@ -18,13 +18,13 @@ for k, v in d.items():
     map.put(k, v)
 
 # Define x value to word length, y value to word length count.
-x_pos = [tup[0] for tup in map.as_list()]
+x_val = [tup[0] for tup in map.as_list()]
 y_val = [tup[1] for tup in map.as_list()]
 
 # Plot filled line, normal view.
 plt.subplot(2, 1, 1)
-plt.plot(x_pos, y_val)
-plt.fill_between(x_pos, y_val, alpha=0.6)
+plt.plot(x_val, y_val)
+plt.fill_between(x_val, y_val, alpha=0.6)
 plt.title('Number of words per length of word')
 plt.xlabel('Word length')
 plt.ylabel('Word count')
@@ -32,8 +32,8 @@ plt.autoscale
 
 # Plot filled line, logarithmic view.
 plt.subplot(2, 1, 2)
-plt.plot(x_pos, y_val)
-plt.fill_between(x_pos, y_val, alpha=0.6)
+plt.plot(x_val, y_val)
+plt.fill_between(x_val, y_val, alpha=0.6)
 plt.title('Number of words per length of word, logarithmic view')
 plt.xlabel('Word length')
 plt.ylabel('Word count, logarithmic')
