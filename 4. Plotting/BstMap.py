@@ -28,64 +28,107 @@ class Node:
     right: Any = None       # right child (a Node)
 
     def put(self, key, value):
-        if value < self.value:
+        """Create a node containing a key and a value at the first available
+        BST tree position sorted by key.
+        If the key is already available, the existing value is overwritten."""
+        if key == self.key:
+            self.value = value
+        elif key < self.key:
             if self.left is None:
                 self.left = Node(key, value)
             else:
                 Node.put(self.left, key, value)
-        elif value > self.value:
+        elif key > self.key:
             if self.right is None:
                 self.right = Node(key, value)
             else:
                 Node.put(self.right, key, value)
 
-
     def to_string(self):
-#        pairs_set = set()
-        pairs_str = ""
+        """Convert a BST tree into a string containing all nodes of the tree
+        sorted by key low-to-high.
+        Each node is represented as a key-value pair: (key, value)"""
         node = self
-        print(node.left)
-        if node.left is not None:
-#            node = node.left
-            Node.to_string(node.left)
-        if node.right is not None:
-#            node = node.right
-            Node.to_string(node.right)
-#        print(s)
-#        print(type(node.key))
-#        s += "(", node.key, node.value, ")"
-#        pair = node.key, str(node.value)
-#        print(pair, "pair")
-        pairs_str += "(" + node.key + "," + str(node.value) + ") "
-        print(pairs_str)
-#        pairs_set.add(pair)
-#        print(pairs_set)
-
-
-        # >>>> KOLLA OM DET ÄR VETTIGARE ATT GÖRA TILL { } ELLER [], SNARARE ÄN ATT BYGGA EN STRING
-        # >>>> TESTA ETT DJUPARE TRÄD
-        # >>>> LÄGG TILL VILLKOR FÖR ANDRA NODER
-
-        #if node.right is not None:
-        #    Node.to_string(node.right)
-#        print(s)
-#        s += "(", node.key, node.value, ")"
-        #s += node.key
-        return pairs_str
+        if node.left is not None and node.right is not None:
+            return Node.to_string(node.left) + "(" + str(node.key) + "," +\
+             str(node.value) + ") " + Node.to_string(node.right)
+        elif node.left is not None:
+            return Node.to_string(node.left) + "(" + str(node.key) + "," +\
+             str(node.value) + ") "
+        elif node.left is None and node.right is not None:
+            return "(" + str(node.key) + "," + str(node.value) + ") " +\
+             Node.to_string(node.right)
+        elif node.left is None:
+            return "(" + str(node.key) + "," + str(node.value) + ") "
 
     def count(self):
-        pass       # Placeholder code ==> to be replaced
+        """Get the count of nodes in a BST tree."""
+        node = self
+        node_count = 0
+        if node.left is None and node.right is None:
+            node_count += 1
+            return node_count
+
+        if node.left is not None and node.right is not None:
+            node_count = Node.count(node.left) + 1 + Node.count(node.right)
+            return node_count
+
+        if node.left is not None:
+            node_count += 1 + Node.count(node.left)
+            return node_count
+
+        if node.right is not None:
+            node_count += 1 + Node.count(node.right)
+            return node_count
 
     def get(self, key):
-        pass    # Placeholder code ==> to be replaced
+        """Get the value associated with a key inside a BST tree."""
+        node = self
+        if key < node.key:
+            if node.left is None:
+                return None
+            else:
+                return Node.get(node.left, key)
+        elif key > node.key:
+            if node.right is None:
+                return None
+            else:
+                return Node.get(node.right, key)
+        return node.value
 
     def max_depth(self):
-        pass     # Placeholder code ==> to be replaced
+        """Get the maximum depth level of a BST tree."""
+        if self.key is None:
+            depth = 0
+            return depth
+        else:
+            l_depth = self.left.max_depth() if self.left else 0
+            r_depth = self.right.max_depth() if self.right else 0
+            depth = 1 + max(l_depth, r_depth)
+        return depth
 
     # We do a left-to-right in-order traversal of the tree
     # to get the key-value pairs sorted base on their keys
-    def as_list(self, lst):
-        return [None]    # Placeholder code to avoid crash in demo program. To be replaced
+    def as_list(self, lst: Any = None):
+        """Convert a BST tree into a list containing all nodes represented as
+        tuples of key-value pairs (key, value). The tuples inside the list
+        are sorted by key low-to-high."""
+        node = self
+
+        if node.left is not None and node.right is not None:
+            lst = Node.as_list(node.left)
+            lst += [(node.key, node.value)]
+            lst += Node.as_list(node.right)
+            return lst
+
+        elif node.left is not None:
+            return Node.as_list(node.left) + [(node.key, node.value)]
+
+        elif node.left is None and node.right is not None:
+            return [(node.key, node.value)] + Node.as_list(node.right)
+
+        elif node.left is None:
+            return [(node.key, node.value)]
 
 
 # The BstMap class is rather simple. It basically just takes care
