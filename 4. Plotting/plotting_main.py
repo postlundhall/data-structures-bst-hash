@@ -9,6 +9,7 @@ path = pl.find_file_name("words_eng_news.txt")
 
 # Build list from words in the text file.
 lst = pl.read_file(path)
+print(lst[0:10])
 
 ###############################################################################
 # 4.1 BST-Map: word length vs word count.
@@ -54,15 +55,11 @@ plt.show()
 words = HashSet()
 words.init()
 
-# Build list from words in the text file.
-word_list = pl.read_file(path)
-
 # Count unique words using HashSet implementation
 counter = 0
-unique = 0
 count_lst = []
 unique_lst = []
-for name in word_list:
+for name in lst:
     counter += 1
     words.add(name)
     unique = words.get_size()
