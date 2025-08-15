@@ -5,6 +5,7 @@ import sys
 def read_file(file_path):
     """ Reads a file and returns a list of strings containing each row
         in the ext file. """
+    print(file_path,"TESTTTTTT")
     with open(file_path, 'r', encoding='utf-8') as file:
         as_list = file.read()
         as_list = as_list.replace("'", '')  # Remove quotation marks
@@ -29,15 +30,16 @@ def word_len_occurrences(word_lst):
         return dic
 
 
-def find_file_name(file_name):
+def find_file_name(subfolder, file_name):
     """ Check if file_name is found in the current working directory.\
         Otherwise terminate execution and return error message. """
-    entries = os.scandir(os.getcwd())
+    entries = os.scandir(os.getcwd()+"/"+subfolder)
+    
     py_file_name = ""
     for entry in entries:
         if entry.is_file() is True and entry.name == file_name:
             py_file_name = entry.name
-            return py_file_name
+            return entry
     if py_file_name != file_name:
         return sys.exit(f"Error: {file_name} not found in current \
 working directory {os.getcwd()}. Please update current \

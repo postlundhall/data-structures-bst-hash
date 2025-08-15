@@ -1,33 +1,20 @@
-# Mini-project report 
-Members:  Anastasiia Andriievska, Eskil Fredriksson, Gustav Lönnblad, Patrik Östlund Hall [Group 6]
-
-Program: Mini-Project 
-
-Course: 1DV501 
-
-Date of submission: 2021-11-03
-
 ## Introduction  
 The project is a part of the course 1DV501/1DT901: 
 
-"Introduction to programming" at Linnaeus University, Sweden
-
-This project is about understanding hashing and binary search trees, as well as learning how to work in a group on a mutual programming job. The VG parts of the project are related to time measurements and plotting using matplotlib (we elected not to opt for part 5 which comprised time measurements). A core part of the cooperation is using gitlab and exploring its possibilities and benefits.
+This project addresses hashing and binary search trees, plotting, as well as group-work and git in a mutual programming job. Hashing and binary search tree functionality is implemented for processing text, then plotting resulting data.
 
 The project is divided into five parts:
-1. Count unique words using Python's set and dictionary
-2. Implement two data structures suitable for working with words as data: 
-
+1. Counting unique words using Python's set and dictionary
+2. Implementing two data structures suitable for working with words as data: 
 		a) A hash based set
-
 		b) A binary search tree (BST) based map 
 
-3. Use your two data structures to repeat Part 1, except without taking advantage of python's set and dictionary classes.
-4. Generate word data from hash based set+BST and present it as plots using matplotlib.
+3. Implementing the data structures for counting unique words, except this time without taking advantage of python's set and dictionary classes.
+4. Generating word data from a) hash based set, b) BST, and present plots using matplotlib.
 
 ## Part 1: Count unique words 1
 The program contains the following steps:
-1) Read the files from the path using the function read_file(file_path). Do some clean up of unwanted signs, then return the content in the file in a list.
+1) Read the files from the path using the function read_file(file_path), clean up unwanted signs, then return the content in the file in a list.
 
 2) Count the number of words in the list using the function count_different(lst). The functions starts with filling a set with words from the list. Only unique words are added to the list. The number of words are counted and returned.
 File "holy_grail" has 2442 unique words.
@@ -43,7 +30,7 @@ used words having a length larger than 4 letters (source, see code).
       			over_four.append(key)
   		return over_four
 	```
-4) Next step is to count occurences of each word in the list. A dictionary is created using the function 
+4) Next step is counting the occurences of each word in the list. A dictionary is created using the function 
 count_occurrences(lst) where each word is added and counted.
 
 	```python
@@ -58,7 +45,7 @@ count_occurrences(lst) where each word is added and counted.
         	return dic
 	```
 
-5) Change dictionary to list to be able to sort it. Thereafter the list is sorted based on value and number of occurences. The sorting order is reversed to start with the highest value. The lists are named value_sorted1 and value_sorted2.
+5) Dictionary converted list for sorting purposes. Thereafter, the list is sorted based on value and number of occurences. The sorting order is reversed to start with the highest value. The lists are named value_sorted1 and value_sorted2.
 
 	```python
 	dictionary1 = list(dictionary1.items())
@@ -93,9 +80,9 @@ Table 1. A unique word count and the Top-10 lists for each of the two files.
 Code skeletons with methods are provided as a starting point for creating 1) binary search tree based map, and 2) a hash-based set. The skeletons shall be completed so that the methods work and produce a desired result, as shown in example programs that follow along with the assignment. It is not allowed to make changes to the existing methods, but it is allowed to add methods to the sections that are not already complete.
 
 ### Binary search tree  
-The binary search tree (BST) shall a map of a search tree, consisting of a suit of nodes in a linked implementation. Each node consists of a key-value pair, where the key corresponds to a word, and the value corresponds to a numeric value. In addition to the key-value pair, each node consists of information of its left and right child-nodes, and their respective content (including None for no content). 
+The binary search tree (BST) shall produce a map of a search tree, consisting of a suit of nodes in a linked implementation. Each node consists of a key-value pair, where the key corresponds to a word, and the value corresponds to a numeric value. In addition to the key-value pair, each node consists of information of its left and right child-nodes, and their respective content (including None for no content). 
 
-![2.1 BST](http://puu.sh/ImRdg/9b49129c0f.png "2.1 BST")
+![2.1 BST](https://github.com/postlundhall/data-structures-bst-hash/blob/main/report/bst.png "2.1 BST")
 
 
 Primary methods include:  
@@ -217,103 +204,3 @@ Suitable titles and labels were added to the graph and its axes.
 ![4.2 Hash-based set](http://puu.sh/ImBTV/50da53d772.png "4.2 Hash-based set plots") 
 
 The results were as expected for each unique word in accordance to added words data presented on the plot.
-
-## Project conclusions and lessons learned
-
-### Technical issues 
-
-#### Part 1 Count unique words
-Major challange was to get the word count correct. There should be around 80 000 unique words and when first running the
-programme the result was about 167 000 unique words. Had to return to excersice 6 under assignment 3 to experiment with 
-what kind of characters that should be taken away in the file. After some trial and error we returned a list with 80 565 unique
-words that could be used in the excercise. 
-
-#### Part 2.1 BST
-The majority of the time went down into attempting to figure out how to build the string and list in the desired order. Probably 10-20 variants of to_string and as_list solutions to produce the desired order (Adam,27) (Ceve,37) (Ella,39) (Fred,44) (Owen,40) (Zoe,41). Besides, it seemed easy enough to apply ``sorted()`` on the ``as_list()`` function, but this was of course not allowed within the requirements framework.  
- 
-A big part of the challenge with reproducing the order laid in negligence in the possibility of applying less than (<) and greater than (>) to alphabetical strings. Because of the negligence in this possibility, basing the ``put()`` function’s if statements on key (string) rather than value (numeric) did not at all appear feasible when initially writing the code. Not until these 10-20 variants were tried and effectively playing an elimination game did it appear clearly that the nodes actually needed to be rephrased alphabetically rather than by numeric value. Even then it seemed strange that python could interpret an argument such as “elif key < self.key:” which compares two strings. But nevertheless, a very good thing since it enabled the finalization of the program.  
-
-Something else that was tricky was finding the right variable formulations and return statements so that accumulative lists were not built inside of lists, or accumulative tuples built within lists/tuples.
-
-#### Part 2.2 Hash-based set
-- The hardest part was to get all the function to work with eachother. The add function were the most time consuming part, it refused to work for a long time. 
-
-- Learned lessons from this part was that even if something look easy to handle it might take much longer then expected. Even If I started rightaway with this part it took much longer then expected. 
-- This task would have been improved if there was more planning before start coding. To make simple functions was not much of a problem but to combine them was more tricky. 
-
-#### Part 3
-The major task in part 3 that took most time was to figure out how to get out a list with top 10 most frequently used words. 
-Many trials and errors were done, but BST always wanted to give results in alfabetical order. After, what now in hindsight
-feels like unnecessarily long time for a very simple solution, much thinking and some sleep just changing place on key and
-value when adding the list to the BST made the trick.
-
-This task could probably improve a lot if there were better planning before starting to code. It was easy to go directly in to 
-coding, messing things around and then have to start again with a clearer structure.
-
-#### Part 4.1 BST-map: word length vs word count
-The biggest time-sink in this task was attempting to create a histogram while using two pieces of data (x=word length, y=amount of occurrences) from BST-map. Pyplot’s .hist plot allows only one data input, which is inconsistent with the design of the task. The question then was if there was another feasible method of reproducing the features of a histogram, while taking use of the BST-map’s two pieces of data (x=word length, y=amount of occurrences). “Binning” some of the x-values is necessary, while tying the corresponding y-values to that bin. There were some hints on the internet but nothing that seemed quite feasible or simple enough. The solution seemed more complicated than it should be.  
- 
-Fortunately, after consulting with the project supervisor, a plot of choice seemed to best illustrate the data was allowed. Scouring the internet for feasible solutions probably wasn’t the cheapest way forward in terms of effort, as to bouncing the question to project supervisor. On the other hand, there was an opportunity to learn something.  
-
-Another problem we had was that some of the x-values did not fall in proper order. After a lot of double checking and testing of the BstMap functions, the problem didn’t seem to be reproducible. Unfortunately, the issue was that the map in plotting_main.py was built on numbers in <ins>strings</ins>. Funny how we expected strings to be respect the same order as numbers!
-#### Part 4.2 Hash-based set: unique words vs total added words
-
-It was found complicated to understand what type of plot it should be. After communication with the teacher and colleagues it was understood what it means with 'Keep track of unique words while adding words to your HashSet'. Moreover, there were issues with creating a list from HashSet. All group members supported with the task. Understanding of HashSet as well as plotting via Matplotlib was gained.
-
-We had some issues with Matplotlib that didn't want to work. Since earlier there were an error message regarding Anaconda every time
-starting VScode. This had been ignored since it seemed to work anyway. Found some information regarding this error message
-on Stackoverflow and after adding extra search paths under advanced settings the error message dissapeared and at the same
-time Matplotlib started working. Not clear on what the connection is between the error message and Matplotlib.
-
-### Project issues
-#### Organization
-Out team found each other on Slack the same day the Mini-Project time began. The next day after the first meeting with tutorial supervisor Fredrik Ahlgren on the 20th of October we had a meeting regarding the organisation of work. We decided to separate tasks and one-two persons have focused on one task and then after finishing continue with a new task. We have daily meetings to give status updates via Slack. Additionally, we had video meetings via Slack 3-4 times per week.
-
-#### Task contributions  
-
-| # | Category     | Activity                              | Main contributor | Co-contributor       |
-|:--|:-------------|:--------------------------------------|:-----------------|:---------------------|
-|1. | Project      | Start-up                              | Patrik           |                      |
-|2. | Project      | Overall planning                      | Patrik           | Group  |
-|3. | Quality      | Checking                              | Patrik           | Eskil  |
-|4. | Coding       | 1. Count unique words                 | Eskil            | Anastasiia  |
-|5. | Coding       | 2.1 BST-map                           | Patrik           | Eskil  |
-|6. | Coding       | 2.2 Hash-based set                    | Gustav           | Eskil  |
-|7. | Coding       | 3.1 Task 1 with BST                   | Eskil            |   |
-|8. | Coding       | 3.1 Task 1 with hash-based set        | Gustav           |   |
-|9. | Coding       | 3.3 Task 1 with hash-based set        | Gustav           | Eskil  |
-|10. | Coding       | 4.1 Word len vs word count            | Patrik           | Eskil  |
-|11.| Coding       | 4.2 Unique words vs total added words | Anastasiia       | Eskil, Patrik  |
-|12.| Report       | Introduction                          | Anastasiia       | Group  |
-|13.| Report       | 1. Count unique words                 | Anastasiia       | Eskil  |
-|14.| Report       | 2.1 BST-map                           | Patrik           |   |
-|15.| Report       | 2.2 Hash-based set                    | Gustav           |   |
-|16.| Report       | 3.1 Task 1 with BST                   | Eskil            | Anastasiia  |
-|17.| Report       | 3.2 Task 1 with hash-based set        | Eskil            | Anastasiia  |
-|18.| Report       | 4.1 Word len vs word count            | Patrik           |   |
-|19.| Report       | 4.2 Unique words vs total added words | Anastasiia        |   |
-|20.| Report       | General finalizing chapters           | Anastasiia, Eskil, Gustav, Patrik |
-|21.| Presentation | Individual preparation of presentation| Anastasiia, Eskil, Gustav, Patrik |
-
-
-#### Estimated weekly time spent  
- - Anastasiia: ~30h
- - Eskil: ~30h
- - Gustav: ~25h
- - Patrik: ~30h
-
-#### Lessons  
-##### What lessons have you learned?
-- Collaborating in a group while using GitLab and its functionalities.
-- For coding projects, it is important to set up a mutual file environment that interfaces with all users. 
-- Knowledge about how to work with pushing contributions.
-- Interacting with the gitlab platform and its tools and processes.
-- This isn’t the first distance project, so it isn’t exactly new knowledge. But again, the notion is reaffirmed that short distance projects with foreign people with different backgrounds, experience, life situations and ambitions is a tricky puzzle to manage. I would say we managed it OK! 
-  
-##### What should you have done differently if you now were facing a similar project?  
- Considering that it is an examinable project where everyone shall be involved in all parts of the project, there isn't much significant that would have been done differently. A result of higher quality, or a result of at a lower effort cost (as is common in most workplace projects) surely could be accomplished by optimizing the usage of competence. However, that approach does not align with the purpose of this project which also entails a high degree of personal development and equal examination. 
- 
- Something that could be tested is discussing and working out different solution concepts as a group for the respective assignments, before diving into the assignment. In this case, because we lacked adequate understand about the assignments and concepts in question, we resorted to divide responsibility in researching assignments and related solution concepts before initiating any team discussion around different solution concepts.
- 
- Something else that could be beneficial under certain circumstances is drawing/sketching up the concept more clearly before starting to code to lessen efforts into brute trial and error.
-

@@ -1,12 +1,3 @@
-# Your task is to implement a map based on binary search trees.
-# The BST based map is a linked implementation where each node
-# has four fields (key, value, left-child, right-child).
-# Code skeletons that we expect you to work from are available.
-# Fill out the code fragments to complete the skeleton.
-# You are not allowed to make changes to the method signatures in the skeletons
-# You may add additional methods.
-# The demo programs should work as outlined when your skeletons are completed.
-
 from dataclasses import dataclass
 from typing import Any
 
@@ -50,11 +41,14 @@ class Node:
         Each node is represented as a key-value pair: (key, value)"""
         node = self
         if node.left is not None and node.right is not None:
-            return Node.to_string(node.left) + "(" + str(node.key) + "," + str(node.value) + ") " + Node.to_string(node.right)
+            return Node.to_string(node.left) + "(" + str(node.key) + "," +\
+             str(node.value) + ") " + Node.to_string(node.right)
         elif node.left is not None:
-            return Node.to_string(node.left) + "(" + str(node.key) + "," + str(node.value) + ") "
+            return Node.to_string(node.left) + "(" + str(node.key) + "," +\
+             str(node.value) + ") "
         elif node.left is None and node.right is not None:
-            return "(" + str(node.key) + "," + str(node.value) + ") " + Node.to_string(node.right)
+            return "(" + str(node.key) + "," + str(node.value) + ") " +\
+             Node.to_string(node.right)
         elif node.left is None:
             return "(" + str(node.key) + "," + str(node.value) + ") "
 
@@ -90,7 +84,7 @@ class Node:
             if node.right is None:
                 return None
             else:
-                return Node.get(node.right, key)     
+                return Node.get(node.right, key)
         return node.value
 
     def max_depth(self):
@@ -101,7 +95,7 @@ class Node:
         else:
             l_depth = self.left.max_depth() if self.left else 0
             r_depth = self.right.max_depth() if self.right else 0
-            depth = max(l_depth, r_depth) + 1
+            depth = 1 + max(l_depth, r_depth)
         return depth
 
     # We do a left-to-right in-order traversal of the tree

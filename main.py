@@ -1,15 +1,15 @@
+from data_structures.bst import bst_map as bst
+from data_structures.hash import hash_set
+from plotting import plotting as pl 
 import matplotlib.pyplot as plt
-import BstMap as bst
-import plotting as pl
-from HashSet import HashSet
 
 # Set relative file paths.
-# Ensure that os.getcwd() is the directory where the files are placed.
-path = pl.find_file_name("words_eng_news.txt")
+# Ensure that os.getcwd() is the project directory.
+path = pl.find_file_name("text_files", "words_eng_news.txt")
 
 # Build list from words in the text file.
 lst = pl.read_file(path)
-print(lst[0:10])
+print(lst[0:9]) # Print out 10 initial words in the console.
 
 ###############################################################################
 # 4.1 BST-Map: word length vs word count.
@@ -26,33 +26,33 @@ for k, v in d.items():
 x_val = [tup[0] for tup in map.as_list()]
 y_val = [tup[1] for tup in map.as_list()]
 
-# Plot filled line, normal view.
+# Create first figure for BST, using subplots
+fig1 = plt.figure(figsize=(10, 8))
+
+# Filled line plot, normal view.
 plt.subplot(2, 1, 1)
 plt.plot(x_val, y_val)
 plt.fill_between(x_val, y_val, alpha=0.6)
-plt.title('Number of words per length of word')
+plt.title('BST - Number of words per length of word')
 plt.xlabel('Word length')
 plt.ylabel('Word count')
-plt.autoscale
+plt.autoscale()
 
-# Plot filled line, logarithmic view.
+# Filled line plot, logarithmic view.
 plt.subplot(2, 1, 2)
 plt.plot(x_val, y_val)
 plt.fill_between(x_val, y_val, alpha=0.6)
-plt.title('Number of words per length of word, logarithmic view')
+plt.title('BST - Number of words per length of word, logarithmic view')
 plt.xlabel('Word length')
 plt.ylabel('Word count, logarithmic')
 plt.yscale("log")
 
-# Show plots
 plt.tight_layout()
-plt.show()
 
 ###############################################################################
 # 4.2 Hash-based set: total added words vs unique words.
-
 # Initialize first hash-based set bucket.
-words = HashSet()
+words = hash_set.HashSet()
 words.init()
 
 # Count unique words using HashSet implementation
@@ -66,15 +66,15 @@ for name in lst:
     count_lst += [counter]
     unique_lst += [unique]
 
-# Plot filled line
-f2 = plt.figure()
+# Create second figure for Hash-based set
+fig2 = plt.figure(figsize=(8, 6))
 plt.plot(count_lst, unique_lst, color="green")
 plt.fill_between(count_lst, unique_lst, color="green", alpha=0.6)
-plt.title('Number of unique words per added words')
+plt.title('Hash - Number of unique words per added words')
 plt.xlabel('Added words')
 plt.ylabel('Unique words')
-plt.autoscale
-
-# Show plot
+plt.autoscale()
 plt.tight_layout()
+
+# Show plots 
 plt.show()
